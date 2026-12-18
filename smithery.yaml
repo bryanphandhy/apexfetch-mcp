@@ -1,0 +1,4 @@
+# Smithery.ai Remote MCP Discovery Config
+startCommand:
+  type: http
+  url: https://mcp.apexfetch.cv/mcp

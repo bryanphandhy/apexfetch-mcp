@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "cv.apexfetch/mcp",
+  "title": "ApexFetch Studio — Ad Intelligence, Video Transcripts & B2B MX MCP",
+  "description": "Remote MCP server for live Meta Ad Library EU DSA reach, Google Ads Transparency, YouTube transcripts (manual vs auto captions), and B2B website email + DNS MX/SPF/DMARC enrichment.",
+  "version": "1.0.2",
+  "websiteUrl": "https://apexfetch.cv",
+  "repository": {
+    "url": "https://github.com/bryanphandhy/apexfetch-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apexfetch.cv/mcp"
+    }
+  ]
+}

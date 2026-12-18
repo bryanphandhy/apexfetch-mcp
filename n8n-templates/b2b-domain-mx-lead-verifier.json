@@ -1,0 +1,36 @@
+{
+  "name": "ApexFetch: B2B Domain Email, Tech Stack & Live DNS MX Verifier",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://api.apexfetch.cv/public-demo/b2b-mx",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "domain", "value": "apify.com" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "enrich-domain",
+      "name": "Enrich Domain & Verify MX/SPF/DMARC (ApexFetch)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "Enrich Domain & Verify MX/SPF/DMARC (ApexFetch)", "type": "main", "index": 0 }]]
+    }
+  },
+  "meta": { "templateCredsSetupCompleted": true, "instanceId": "apexfetch-studio-template" }
+}

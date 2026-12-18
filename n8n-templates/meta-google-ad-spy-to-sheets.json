@@ -1,0 +1,60 @@
+{
+  "name": "ApexFetch: Meta & Google Ad Spy to Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [{ "field": "weeks", "triggerAtDay": [1], "triggerAtHour": 8 }] }
+      },
+      "id": "schedule-trigger",
+      "name": "Every Monday 8AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://api.apexfetch.cv/public-demo/meta-ads",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "query", "value": "Nike" },
+            { "name": "country", "value": "DE" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fetch-meta-ads",
+      "name": "Fetch Active Meta Ads (ApexFetch)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 220]
+    },
+    {
+      "parameters": {
+        "url": "https://api.apexfetch.cv/public-demo/google-ads",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "query", "value": "nike.com" },
+            { "name": "region", "value": "US" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fetch-google-ads",
+      "name": "Fetch Google Ads Transparency (ApexFetch)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 400]
+    }
+  ],
+  "connections": {
+    "Every Monday 8AM": {
+      "main": [[
+        { "node": "Fetch Active Meta Ads (ApexFetch)", "type": "main", "index": 0 },
+        { "node": "Fetch Google Ads Transparency (ApexFetch)", "type": "main", "index": 0 }
+      ]]
+    }
+  },
+  "meta": { "templateCredsSetupCompleted": true, "instanceId": "apexfetch-studio-template" }
+}

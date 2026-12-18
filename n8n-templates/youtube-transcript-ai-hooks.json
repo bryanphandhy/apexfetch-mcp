@@ -1,0 +1,36 @@
+{
+  "name": "ApexFetch: YouTube Transcript & Viral Hook Extractor",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://api.apexfetch.cv/public-demo/youtube-transcript",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "v", "value": "https://www.youtube.com/watch?v=e6My6S_QFJk" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fetch-yt-transcript",
+      "name": "Extract YouTube Transcript (ApexFetch)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "Extract YouTube Transcript (ApexFetch)", "type": "main", "index": 0 }]]
+    }
+  },
+  "meta": { "templateCredsSetupCompleted": true, "instanceId": "apexfetch-studio-template" }
+}
