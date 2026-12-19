@@ -1,17 +1,17 @@
-# ApexFetch Remote MCP Server & n8n Workflow Templates
+# ApexFetch Remote MCP Server
 
-Live Remote MCP Server (`Streamable HTTP`, MCP `2025-03-26`) giving **Claude Desktop, Cursor, Windsurf, VS Code, Antigravity, and n8n AI Agents** instant access to ad intelligence, video transcripts, and real-time B2B DNS MX enrichment.
+Give **Claude Desktop**, **Claude Code**, **Cursor**, **Windsurf**, **VS Code**, and **n8n AI Agents** live access to Meta Ad Library EU DSA reach, Google Ads Transparency, YouTube transcripts, B2B DNS MX enrichment, and `/llms.txt` + Shopify/Klaviyo auditing in one line — zero local install or headless Chrome required.
 
-- **Remote MCP Endpoint:** `https://mcp.apexfetch.cv/mcp`
-- **Discovery Card:** `https://mcp.apexfetch.cv/.well-known/mcp/server-card.json`
-- **Free No-Login Web Sandbox:** https://apexfetch.cv
-- **Apify Store (256 MB PPE, $0 on errors):** https://apify.com/apexfetch
-- **RapidAPI Hub (<200ms cached REST):** https://rapidapi.com/search?term=ApexFetch&sortBy=ByRelevance
+[![Glama MCP Connector](https://glama.ai/mcp/connectors/cv.apexfetch.mcp/apex-fetch-studio/badges/score.svg)](https://glama.ai/mcp/connectors/cv.apexfetch.mcp/apex-fetch-studio)
 
-## Quick Install (Zero Local Setup)
+## Quick Connect (Streamable HTTP MCP 2025-03-26)
 
-Add this to your `mcp.json` (Cursor, Windsurf, Claude Desktop, VS Code, Antigravity):
+### Claude Code
+```bash
+claude mcp add --transport http apexfetch https://mcp.apexfetch.cv/mcp
+```
 
+### Cursor / Claude Desktop / Windsurf / VS Code (`mcp.json`)
 ```json
 {
   "mcpServers": {
@@ -22,22 +22,23 @@ Add this to your `mcp.json` (Cursor, Windsurf, Claude Desktop, VS Code, Antigrav
 }
 ```
 
-## Available Tools
+## 5 Live Tools (Free Edge Tier, No API Key Required)
 
 | Tool | Description |
 |---|---|
-| `meta_ad_library_search` | Live Meta Ad Library search with EU DSA reach, days active, and landing domains |
-| `google_ads_transparency_search` | Live Google Ads Transparency Center creatives by advertiser domain and region |
-| `youtube_transcript_extract` | Timestamped YouTube transcripts with manual vs auto-generated caption track detection |
-| `b2b_domain_mx_enrich` | Live B2B website email extraction, Shopify/Klaviyo/Pixel stack, and DNS MX/SPF/DMARC checks |
+| `meta_ad_library_search` | Live Meta (Facebook & Instagram) Ad Library ads with EU DSA reach, days running, and landing domain. |
+| `google_ads_transparency_search` | Active Google Ads Transparency creatives (Search, YouTube, Display) by domain and region. |
+| `youtube_transcript_extract` | Timestamped YouTube transcripts with manual vs auto-caption track flags and video metadata. |
+| `b2b_domain_mx_enrich` | Public company emails, ad pixels, and live DNS MX, SPF, and DMARC deliverability checks. |
+| `aeo_llms_klaviyo_audit` | Sub-second Cloudflare Edge audit checking `/llms.txt`, `/llms-full.txt`, `robots.txt` AI crawler access (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `OAI-SearchBot`), JSON-LD schema, Shopify/Klaviyo scripts, and live chat widgets. |
 
-## Ready-to-Import n8n Workflow Templates
+## Free No-Login Web Tools & Bulk Runs
 
-Import directly in n8n (**Workflows -> Import from File**) from `n8n-templates/`:
-1. `meta-google-ad-spy-to-sheets.json` — Scheduled competitor Meta & Google Ads monitor
-2. `youtube-transcript-ai-hooks.json` — Extract timestamped YouTube transcripts & caption tracks
-3. `b2b-domain-mx-lead-verifier.json` — Enrich domains with live emails, Shopify/Klaviyo tags, and DNS MX/SPF/DMARC
+- **Live `/llms.txt` + Shopify/Klaviyo Checker:** [apexfetch.cv/tools/llms-txt-aeo-checker](https://apexfetch.cv/tools/llms-txt-aeo-checker)
+- **Live Meta & Google Ad Spy:** [apexfetch.cv/tools/ad-spy](https://apexfetch.cv/tools/ad-spy)
+- **Live B2B DNS MX & Stack Enricher:** [apexfetch.cv/tools/b2b-mx-checker](https://apexfetch.cv/tools/b2b-mx-checker)
+- **Bulk 256 MB Apify Actors ($5 Free Credit):** [apify.com/apexfetch](https://apify.com/apexfetch)
+- **Ready-to-Import n8n JSON Workflows:** see [`n8n-templates/`](./n8n-templates/)
 
 ## License
-
 MIT
